@@ -110,10 +110,13 @@ button {
   border: none;
   font-weight: bold;
   cursor: pointer;
+  border-radius: 30px;
+  background: linear-gradient(115deg, #4f050c 30%, #000);
+  transition: 0.3s;
 }
 
 button:hover {
-  background: #b2070f;
+  transform: scale(1.04);
 }
 
 form .switch {

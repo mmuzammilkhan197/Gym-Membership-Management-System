@@ -110,18 +110,17 @@ header::after {
   justify-content: space-between;
   gap: 30px;
   padding: 90px 7% 0;
-  background: radial-gradient(circle at 75% 50%, #5c0a11, #000 70%);
+  background: radial-gradient(circle at 70% 50%, #5c0a11, #000 70%);
 }
 .home-img {
   align-self: center;
-  width: 68%;
+  width: 60%;
   height: calc(100vh - 90px);
   object-fit: contain;
-  object-position: right bottom;
-  filter: drop-shadow(-10px 5px 20px #000);
+  object-position: bottom;
+  filter: drop-shadow(-10px 5px 15px #000);
   mask-image: linear-gradient(#000 75%, transparent);
-  transform: translateX(45px) scale(1.12) scaleX(-1);
-  transform-origin: right bottom;
+  transform: scaleX(-1);
 }
 .home-content {
   max-width: 600px;
@@ -167,17 +166,18 @@ header::after {
   font-size: 26px;
 }
 #home::before {
-  content: "MUZAMMIL \A MOHSIN \A ISMAIL";
+  content: "MUZAMMIL\AMOHSIN\AISMAIL";
   white-space: pre;
   position: absolute;
-  left: 43%;
+  right: 6%;
   top: 25%;
-  text-align: left;
+  text-align: right;
   font-size: 4.5vw;
   font-weight: 900;
   line-height: 1.3;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(203, 203, 203, 0.512);
+  font-style: italic;
+  -webkit-text-stroke: 1px rgba(227, 227, 227, 0.512);
 }
 .section-divider {
   width: 86%;
