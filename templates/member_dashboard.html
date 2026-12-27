@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GYMFIT - Member Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/member_dashboard.css') }}"
+    />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <h2 class="logo">GYM<span>FIT</span></h2>
+
+      <p class="menu-title">MEMBER PANEL</p>
+
+      <nav>
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#membership">My Membership</a>
+        <a href="#fees">My Fees</a>
+        <a href="#off-days">Weekly Off Days</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="{{ url_for('home') }}">Back to Website</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Member Dashboard</h1>
+          <p>Welcome back, Ali Khan!</p>
+        </div>
+
+        <div class="member-profile">
+          <div class="profile-icon">A</div>
+          <div>
+            <h3>Ali Khan</h3>
+            <p>Gym Member</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Membership Details -->
+      <section id="dashboard">
+        <h2 class="section-title">My Membership</h2>
+
+        <div class="membership-card">
+          <div class="membership-heading">
+            <div>
+              <p class="small-heading">YOUR MEMBERSHIP PLAN</p>
+              <h2>Premium Membership</h2>
+            </div>
+
+            <span class="membership-badge">Premium</span>
+          </div>
+
+          <div class="membership-info">
+            <div class="info-item">
+              <p>Member Name</p>
+              <h3>Ali Khan</h3>
+            </div>
+
+            <div class="info-item">
+              <p>Admission Date</p>
+              <h3>01 November 2026</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fees Details -->
+      <section id="fees" class="fees-section">
+        <h2 class="section-title">My Fees</h2>
+
+        <div class="fees-container">
+          <div class="fee-card">
+            <p>Monthly Fee</p>
+            <h2>Rs. 5,000</h2>
+          </div>
+
+          <div class="fee-card">
+            <p>Total Fees Paid</p>
+            <h2>Rs. 15,000</h2>
+            <span>Since Admission</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Off Days -->
+      <section id="off-days" class="off-days-section">
+        <h2 class="section-title">My Weekly Off Days</h2>
+
+        <div class="off-days-card">
+          <p>These are your selected weekly off days.</p>
+
+          <div class="days-container">
+            <div class="day">Monday</div>
+            <div class="day">Tuesday</div>
+            <div class="day">Wednesday</div>
+            <div class="day">Thursday</div>
+            <div class="day off">Friday</div>
+            <div class="day">Saturday</div>
+            <div class="day off">Sunday</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2026 GYMFIT. All Rights Reserved.</p>
+      </footer>
+    </main>
+  </body>
+</html>

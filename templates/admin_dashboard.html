@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GYMFIT - Admin Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin_dashboard.css') }}"
+    />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <h2 class="logo">GYM<span>FIT</span></h2>
+
+      <p class="menu-title">ADMIN PANEL</p>
+
+      <nav>
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#members">Member Details</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="{{ url_for('home') }}">Back to Website</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Welcome back, Muzammil!</p>
+        </div>
+
+        <div class="admin-profile">
+          <div class="profile-icon">M</div>
+          <div>
+            <h3>Muzammil</h3>
+            <p>Administrator</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Statistics -->
+      <section id="dashboard">
+        <h2 class="section-title">Dashboard Overview</h2>
+
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <span>01</span>
+            </div>
+            <p>Total Members</p>
+            <h2>25</h2>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <span>02</span>
+            </div>
+            <p>Total Income</p>
+            <h2>Rs. 75,000</h2>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <span>03</span>
+            </div>
+            <p>Monthly Income</p>
+            <h2>Rs. 15,000</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- Member Details -->
+      <section id="members" class="members-section">
+        <h2 class="section-title">Member Details</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Member Name</th>
+                <th>Email</th>
+                <th>Membership</th>
+                <th>Admission Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Ali Khan</td>
+                <td>ali@gmail.com</td>
+                <td>Premium</td>
+                <td>01 Nov 2026</td>
+              </tr>
+
+              <tr>
+                <td>Ahmed</td>
+                <td>ahmed@gmail.com</td>
+                <td>Basic</td>
+                <td>05 Nov 2026</td>
+              </tr>
+
+              <tr>
+                <td>Usman</td>
+                <td>usman@gmail.com</td>
+                <td>Standard</td>
+                <td>10 Dec 2026</td>
+              </tr>
+
+              <tr>
+                <td>Hamza</td>
+                <td>hamza@gmail.com</td>
+                <td>Premium</td>
+                <td>15 Dec 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2026 GYMFIT. All Rights Reserved.</p>
+      </footer>
+    </main>
+  </body>
+</html>

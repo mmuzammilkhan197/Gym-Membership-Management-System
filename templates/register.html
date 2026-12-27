@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Login & Register - GYMFIT</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/Favicon-image.png') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/register.css') }}"
+    />
+  </head>
+
+  <body>
+    <main class="card">
+      <!-- Left Side Image -->
+      <div class="auth-image">
+        <a href="{{ url_for('home') }}" class="logo"> GYM<span>FIT</span> </a>
+
+        <div>
+          <h2>NO PAIN. NO GAIN.</h2>
+          <p>Build Strength. Shape Your Future.</p>
+        </div>
+      </div>
+
+      <!-- Forms Section -->
+      <div class="form-area">
+        <!-- Registration Form -->
+        <form id="register" action="{{ url_for('register') }}" method="POST">
+          <h1>Create Account</h1>
+          <p>Start your fitness journey with GYMFIT.</p>
+
+          <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            autocomplete="name"
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            autocomplete="email"
+            required
+          />
+
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Phone Number"
+            autocomplete="tel"
+            required
+          />
+
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Create Password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          />
+
+          <input
+            type="password"
+            name="confirm_password"
+            placeholder="Confirm Password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          />
+
+          <!-- Membership Plan -->
+          <label for="membership">Choose Membership Plan</label>
+
+          <select name="membership" id="membership" required>
+            <option value="" disabled selected>Select Membership</option>
+
+            <option value="Basic">Basic - Rs. 1,000/month</option>
+            <option value="Standard">Standard - Rs. 2,500/month</option>
+            <option value="Premium">Premium - Rs. 5,000/month</option>
+          </select>
+
+          <!-- Weekly Off Days -->
+          <div class="off-days-field">
+            <h3>Choose Your Weekly Off Days</h3>
+            <p>Select the days you want to take a rest.</p>
+
+            <div class="off-days-options">
+              <label>
+                <input type="checkbox" name="off_days" value="Monday" />
+                Monday
+              </label>
+
+              <label>
+                <input type="checkbox" name="off_days" value="Tuesday" />
+                Tuesday
+              </label>
+
+              <label>
+                <input type="checkbox" name="off_days" value="Wednesday" />
+                Wednesday
+              </label>
+
+              <label>
+                <input type="checkbox" name="off_days" value="Thursday" />
+                Thursday
+              </label>
+
+              <label>
+                <input type="checkbox" name="off_days" value="Friday" />
+                Friday
+              </label>
+
+              <label>
+                <input type="checkbox" name="off_days" value="Saturday" />
+                Saturday
+              </label>
+
+              <label>
+                <input type="checkbox" name="off_days" value="Sunday" />
+                Sunday
+              </label>
+            </div>
+          </div>
+
+          <button type="submit">Create Account</button>
+
+          <p class="switch">
+            Already have an account?
+            <a href="#login">Login Now</a>
+          </p>
+
+          <a href="{{ url_for('home') }}" class="back-home"> Back to Home </a>
+        </form>
+
+        <!-- Login Form -->
+        <form id="login" action="#" method="POST">
+          <h1>Welcome Back!</h1>
+          <p>Login to your GYMFIT account.</p>
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            autocomplete="email"
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+          />
+
+          <button type="submit">Login</button>
+
+          <p class="switch">
+            Don't have an account?
+            <a href="#register">Register Now</a>
+          </p>
+
+          <a href="{{ url_for('home') }}" class="back-home"> Back to Home </a>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

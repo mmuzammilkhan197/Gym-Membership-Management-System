@@ -290,7 +290,7 @@ header::after {
 /* Membership */
 #membership {
   min-height: 100vh;
-  background: url("images/membership-image.jpg") center / cover no-repeat;
+  background: url("../images/membership-image.jpg") center / cover no-repeat;
 }
 .membership-overlay {
   min-height: 100vh;
