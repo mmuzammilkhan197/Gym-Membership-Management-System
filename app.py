@@ -13,8 +13,8 @@ PLANS = {
     "Premium": 5000
 }
 
-ADMIN_EMAIL = "admin@gymfit.com"
-ADMIN_PASSWORD = "admin123"
+ADMIN_EMAIL = "muzammil@gmail.com"
+ADMIN_PASSWORD = "muzammil123"
 
 
 # Database connection
