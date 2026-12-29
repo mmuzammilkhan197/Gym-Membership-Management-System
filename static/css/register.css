@@ -1,33 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 20px;
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: radial-gradient(circle at top, #5c0a11, #000 70%);
   color: #fff;
   color-scheme: dark;
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #5c0a11, #000 70%);
 }
 
 /* Main Card */
 .card {
-  width: 100%;
-  max-width: 1050px;
   display: grid;
   grid-template-columns: 1fr 1.15fr;
+  width: 100%;
+  max-width: 1050px;
+  overflow: hidden;
   background: #181818;
   border: 1px solid #333;
   border-radius: 18px;
-  overflow: hidden;
   box-shadow: 0 20px 50px #000;
 }
 
-/* Left Image */
+/* Image Section */
 .auth-image {
   min-height: 700px;
   display: flex;
@@ -48,17 +51,16 @@ body {
 }
 
 .logo span {
-  color: #ff3b44;
+  color: #e50914;
 }
 
 .auth-image h2 {
-  margin: 0 0 8px;
+  margin-bottom: 8px;
   font-size: 34px;
   font-weight: 800;
 }
 
 .auth-image p {
-  margin: 0;
   color: #ddd;
   font-size: 15px;
 }
@@ -68,7 +70,7 @@ body {
   display: grid;
   align-content: center;
   padding: 28px 34px;
-  background-color: #0000004a;
+  background: #0000004a;
 }
 
 form {
@@ -76,8 +78,7 @@ form {
   text-align: center;
 }
 
-h1 {
-  margin: 0;
+form h1 {
   font-size: 28px;
 }
 
@@ -87,27 +88,25 @@ form p {
   font-size: 13px;
 }
 
-/* Fields */
+/* Input Fields */
 input,
 select,
 button {
   width: 100%;
-  font: inherit;
   color: #fff;
+  font: inherit;
   border-radius: 8px;
 }
 
 form > input,
 form select {
-  height: 46px;
   min-width: 0;
-  padding: 0 13px;
+  height: 46px;
   margin-bottom: 12px;
+  padding: 0 13px;
   background: #0d0d0d;
   border: 1px solid #333;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  transition: 0.2s;
 }
 
 form > input:hover,
@@ -127,31 +126,31 @@ input::placeholder {
 }
 
 select option {
-  background: #181818;
   color: #fff;
+  background: #181818;
 }
 
 form label {
   display: block;
-  text-align: left;
+  margin-bottom: 6px;
   color: #ccc;
   font-size: 12px;
-  margin-bottom: 6px;
+  text-align: left;
 }
 
 /* Weekly Off Days */
 .off-days-field {
-  text-align: left;
   margin: 4px 0 16px;
+  text-align: left;
 }
 
 .off-days-field h3 {
-  margin: 0 0 3px;
+  margin-bottom: 3px;
   font-size: 14px;
 }
 
 .off-days-field p {
-  margin: 0 0 10px;
+  margin-bottom: 10px;
   font-size: 12px;
 }
 
@@ -175,29 +174,27 @@ form label {
 }
 
 .off-days-options label:has(input:checked) {
-  border-color: #e50914;
   background: #181818;
+  border-color: #e50914;
 }
 
 .off-days-options input {
+  flex-shrink: 0;
   width: 14px;
   height: 14px;
-  flex-shrink: 0;
   margin: 0;
   accent-color: #e50914;
 }
 
-/* Button */
+/* Buttons */
 button {
   padding: 13px;
   background: linear-gradient(115deg, #4f050c 30%, #000);
   border: none;
   border-radius: 30px;
-  font-weight: bold;
+  font-weight: 600;
   cursor: pointer;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  transition: 0.2s;
 }
 
 button:hover {
@@ -219,7 +216,7 @@ form .switch {
 
 .switch a,
 .back-home {
-  color: #ff3b44;
+  color: #e50914;
   text-decoration: none;
 }
 
@@ -233,7 +230,7 @@ form .switch {
   font-size: 12px;
 }
 
-/* Register Layout (2 columns) */
+/* Registration Layout */
 #register {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -276,7 +273,7 @@ form .switch {
   grid-row: 6;
 }
 
-/* Login / Register Switching */
+/* Login and Register Switching */
 #login,
 .form-area:has(#login:target) #register {
   display: none;
@@ -286,7 +283,31 @@ form .switch {
   display: block;
 }
 
-/* Tablet */
+/* Flash Messages */
+.error,
+.success {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.error {
+  color: #ff4d4d;
+  background: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.4);
+}
+
+.success {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+/* Responsive Design */
 @media (max-width: 800px) {
   .card {
     grid-template-columns: 1fr;
@@ -298,7 +319,6 @@ form .switch {
   }
 }
 
-/* Mobile */
 @media (max-width: 500px) {
   body {
     padding: 10px;

@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>Login & Register - GYMFIT</title>
 
     <link
@@ -11,7 +10,6 @@
       type="image/png"
       href="{{ url_for('static', filename='images/Favicon-image.png') }}"
     />
-
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/register.css') }}"
@@ -20,9 +18,8 @@
 
   <body>
     <main class="card">
-      <!-- Left Side Image -->
       <div class="auth-image">
-        <a href="{{ url_for('home') }}" class="logo"> GYM<span>FIT</span> </a>
+        <a href="{{ url_for('home') }}" class="logo">GYM<span>FIT</span></a>
 
         <div>
           <h2>NO PAIN. NO GAIN.</h2>
@@ -30,8 +27,12 @@
         </div>
       </div>
 
-      <!-- Forms Section -->
       <div class="form-area">
+        {% with messages = get_flashed_messages(with_categories=true) %} {% for
+        category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+        {% endfor %} {% endwith %}
+
         <!-- Registration Form -->
         <form id="register" action="{{ url_for('register') }}" method="POST">
           <h1>Create Account</h1>
@@ -82,57 +83,47 @@
             required
           />
 
-          <!-- Membership Plan -->
           <label for="membership">Choose Membership Plan</label>
-
           <select name="membership" id="membership" required>
             <option value="" disabled selected>Select Membership</option>
-
             <option value="Basic">Basic - Rs. 1,000/month</option>
             <option value="Standard">Standard - Rs. 2,500/month</option>
             <option value="Premium">Premium - Rs. 5,000/month</option>
           </select>
 
-          <!-- Weekly Off Days -->
           <div class="off-days-field">
             <h3>Choose Your Weekly Off Days</h3>
             <p>Select the days you want to take a rest.</p>
 
             <div class="off-days-options">
-              <label>
-                <input type="checkbox" name="off_days" value="Monday" />
-                Monday
-              </label>
-
-              <label>
-                <input type="checkbox" name="off_days" value="Tuesday" />
-                Tuesday
-              </label>
-
-              <label>
-                <input type="checkbox" name="off_days" value="Wednesday" />
-                Wednesday
-              </label>
-
-              <label>
-                <input type="checkbox" name="off_days" value="Thursday" />
-                Thursday
-              </label>
-
-              <label>
-                <input type="checkbox" name="off_days" value="Friday" />
-                Friday
-              </label>
-
-              <label>
-                <input type="checkbox" name="off_days" value="Saturday" />
-                Saturday
-              </label>
-
-              <label>
-                <input type="checkbox" name="off_days" value="Sunday" />
-                Sunday
-              </label>
+              <label
+                ><input type="checkbox" name="off_days" value="Monday" />
+                Monday</label
+              >
+              <label
+                ><input type="checkbox" name="off_days" value="Tuesday" />
+                Tuesday</label
+              >
+              <label
+                ><input type="checkbox" name="off_days" value="Wednesday" />
+                Wednesday</label
+              >
+              <label
+                ><input type="checkbox" name="off_days" value="Thursday" />
+                Thursday</label
+              >
+              <label
+                ><input type="checkbox" name="off_days" value="Friday" />
+                Friday</label
+              >
+              <label
+                ><input type="checkbox" name="off_days" value="Saturday" />
+                Saturday</label
+              >
+              <label
+                ><input type="checkbox" name="off_days" value="Sunday" />
+                Sunday</label
+              >
             </div>
           </div>
 
@@ -143,11 +134,11 @@
             <a href="#login">Login Now</a>
           </p>
 
-          <a href="{{ url_for('home') }}" class="back-home"> Back to Home </a>
+          <a href="{{ url_for('home') }}" class="back-home">Back to Home</a>
         </form>
 
         <!-- Login Form -->
-        <form id="login" action="#" method="POST">
+        <form id="login" action="{{ url_for('login') }}" method="POST">
           <h1>Welcome Back!</h1>
           <p>Login to your GYMFIT account.</p>
 
@@ -174,7 +165,7 @@
             <a href="#register">Register Now</a>
           </p>
 
-          <a href="{{ url_for('home') }}" class="back-home"> Back to Home </a>
+          <a href="{{ url_for('home') }}" class="back-home">Back to Home</a>
         </form>
       </div>
     </main>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GYMFIT | Gym Membership Management System</title>
+
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}"
@@ -18,6 +19,7 @@
   <body>
     <header>
       <a href="#home" class="logo">GYM<span>FIT</span></a>
+
       <nav>
         <ul>
           <li><a href="#home">Home</a></li>
@@ -27,6 +29,7 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
       <div class="header-buttons">
         <a href="{{ url_for('register') }}" class="header-btn">Join Now</a>
       </div>
@@ -36,21 +39,25 @@
       <img
         class="home-img"
         src="{{ url_for('static', filename='images/home-image.png') }}"
-        alt="home-image"
+        alt="GYMFIT gym"
       />
+
       <div class="home-content">
         <h1>
           NO PAIN<br />NO GAIN.
           <span class="home-content-title2">Shape Your Future.</span>
         </h1>
+
         <p>
-          Your fitness journey start here. Discover flexible membership plans,
+          Your fitness journey starts here. Discover flexible membership plans,
           track your progress, and manage your gym membership with ease.
         </p>
+
         <div class="home-btns">
           <a href="{{ url_for('register') }}" class="join-btn">Join Now</a>
           <a href="#membership" class="about-btn">View Plans</a>
         </div>
+
         <ul class="home-option">
           <li><strong>3</strong>Membership plans</li>
           <li><strong>Rs 1000</strong>Starting per month</li>
@@ -71,9 +78,11 @@
             and Premium plans.
           </p>
         </div>
+
         <img
+          class="about-img"
           src="{{ url_for('static', filename='images/about-image.jpg') }}"
-          alt="about-image"
+          alt="Inside GYMFIT gym"
         />
       </div>
 
@@ -82,14 +91,17 @@
           <h3>6:00AM - 10:00PM</h3>
           <p>Gym Timing</p>
         </div>
+
         <div>
           <h3>4</h3>
           <p>Trainers</p>
         </div>
+
         <div>
           <h3>88</h3>
           <p>Members</p>
         </div>
+
         <div>
           <h3>2007</h3>
           <p>Established</p>
@@ -103,42 +115,51 @@
           <h2>Choose Your <span>Membership</span></h2>
           <p>See The Membership Plan</p>
         </div>
+
         <div class="membership-container">
           <div class="membership-card">
             <h3>Basic Membership</h3>
             <h2>Rs: 1000 <span>/ Month</span></h2>
+
             <ul>
               <li>Gym Access</li>
               <li>Gym Equipment</li>
               <li>Gym Locker</li>
               <li>Workout Area</li>
             </ul>
+
             <a href="{{ url_for('register') }}" class="membership-btn"
               >Join Now</a
             >
           </div>
+
           <div class="membership-card popular-card">
             <h3>Standard Membership</h3>
             <h2>Rs: 2500 <span>/ Month</span></h2>
+
             <ul>
               <li>Full Gym Access</li>
               <li>Trainer</li>
               <li>Locker</li>
               <li>Cardio Machines</li>
             </ul>
+
             <a href="{{ url_for('register') }}" class="membership-btn"
               >Join Now</a
             >
           </div>
+
           <div class="membership-card">
             <h3>Premium Membership</h3>
             <h2>Rs: 5000 <span>/ Month</span></h2>
+
             <ul>
               <li>Full Gym Access</li>
               <li>Personal Trainer</li>
               <li>All Gym Services</li>
               <li>Personal Workout Plan</li>
             </ul>
+
             <a href="{{ url_for('register') }}" class="membership-btn"
               >Join Now</a
             >
@@ -152,13 +173,15 @@
         <h2>Your Gym <span>Location</span></h2>
         <p>See The Location</p>
       </div>
+
       <div class="location-container">
         <div class="location-image">
           <img
             src="{{ url_for('static', filename='images/location-image.jpg') }}"
-            alt="location-image"
+            alt="GYMFIT location"
           />
         </div>
+
         <div class="location-map">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28928.35485116593!2d67.0313560743164!3d24.9986087!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb341001029e8d5%3A0x8bd9c0c0f0f8f910!2sGymfit!5e0!3m2!1sen!2s!4v1798095537375!5m2!1sen!2s"
@@ -169,22 +192,26 @@
           ></iframe>
         </div>
       </div>
+
       <div class="location-details">
         <div class="location-info">
           <h3>Visit Our Gym</h3>
           <p>Find your way to your fitness direction.</p>
         </div>
+
         <div class="location-address">
           <h3>Gym Location</h3>
           <p>GYMFIT, Sector 5-M New Karachi Town, Karachi, Pakistan</p>
         </div>
+
         <a
           href="https://maps.app.goo.gl/eBsWF6ZaaiZ42yHW9"
           target="_blank"
           rel="noopener"
           class="directions-btn"
-          >Get Directions</a
         >
+          Get Directions
+        </a>
       </div>
     </section>
 
@@ -193,35 +220,42 @@
         <h2>Contact <span>Us</span></h2>
         <p>GYMFIT is designed and developed by our team of three members.</p>
       </div>
+
       <div class="team-container">
         <div class="team-card">
           <div class="team-icon">M</div>
           <h3>Muzammil</h3>
           <p>Team Member</p>
+
           <div class="team-contact">
             <span>Phone Number</span>
             <a href="tel:+923352182444">+92 335 2182444</a>
           </div>
         </div>
+
         <div class="team-card">
           <div class="team-icon">I</div>
           <h3>Ismail</h3>
           <p>Team Member</p>
+
           <div class="team-contact">
             <span>Phone Number</span>
             <a href="tel:+923395449502">+92 339 5449502</a>
           </div>
         </div>
+
         <div class="team-card">
           <div class="team-icon">M</div>
           <h3>Mohsin</h3>
           <p>Team Member</p>
+
           <div class="team-contact">
             <span>Phone Number</span>
             <a href="tel:+923322182444">+92 332 2182444</a>
           </div>
         </div>
       </div>
+
       <div class="team-message">
         <p>Three Members. One Team. One Vision.</p>
         <span>Developed with dedication and teamwork.</span>
@@ -232,6 +266,7 @@
       <div class="footer-container">
         <div class="footer-about">
           <a href="#home" class="footer-logo">GYM<span>FIT</span></a>
+
           <p>
             GYMFIT is a Gym Membership Management System developed by three team
             members, Mohsin, Muzammil, and Ismail. We worked together to create
@@ -239,6 +274,7 @@
             management easier.
           </p>
         </div>
+
         <div class="footer-links">
           <h3>Quick Links</h3>
           <ul>
@@ -249,6 +285,7 @@
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
+
         <div class="footer-links">
           <h3>Developer</h3>
           <ul class="developer">
@@ -258,9 +295,13 @@
           </ul>
         </div>
       </div>
+
       <div class="footer-bottom">
         <p>&copy; 2026 GYMFIT. All Rights Reserved.</p>
-        <p>Designed & Developed by <span>Mohsin, Muzammil & Ismail</span></p>
+        <p>
+          Designed & Developed by
+          <span>Mohsin, Muzammil & Ismail</span>
+        </p>
       </div>
     </footer>
   </body>

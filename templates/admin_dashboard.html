@@ -4,126 +4,222 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GYMFIT - Admin Dashboard</title>
+
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/admin_dashboard.css') }}"
     />
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/Favicon-image.png') }}"
+    />
   </head>
+
   <body>
-    <aside class="sidebar">
-      <h2 class="logo">GYM<span>FIT</span></h2>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
 
-      <p class="menu-title">ADMIN PANEL</p>
-
-      <nav>
-        <a href="#dashboard" class="active">Dashboard</a>
-        <a href="#members">Member Details</a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <a href="{{ url_for('home') }}">Back to Website</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <h1>Admin Dashboard</h1>
-          <p>Welcome back, Muzammil!</p>
-        </div>
-
-        <div class="admin-profile">
-          <div class="profile-icon">M</div>
-          <div>
-            <h3>Muzammil</h3>
-            <p>Administrator</p>
-          </div>
-        </div>
+    <div class="dashboard-layout">
+      <header class="mobile-header">
+        <h2 class="logo">GYM<span>FIT</span></h2>
+        <label for="nav-toggle" class="menu-toggle">Menu</label>
       </header>
 
-      <!-- Dashboard Statistics -->
-      <section id="dashboard">
-        <h2 class="section-title">Dashboard Overview</h2>
-
-        <div class="stats-container">
-          <div class="stat-card">
-            <div class="stat-icon">
-              <span>01</span>
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-box">
+            <div>
+              <h2 class="logo">GYM<span>FIT</span></h2>
+              <p class="brand-sub">Admin Control</p>
             </div>
-            <p>Total Members</p>
-            <h2>25</h2>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-icon">
-              <span>02</span>
-            </div>
-            <p>Total Income</p>
-            <h2>Rs. 75,000</h2>
-          </div>
+          <p class="nav-label">ADMIN MENU</p>
 
-          <div class="stat-card">
-            <div class="stat-icon">
-              <span>03</span>
-            </div>
-            <p>Monthly Income</p>
-            <h2>Rs. 15,000</h2>
-          </div>
+          <nav class="sidebar-nav">
+            <a href="#overview">Overview</a>
+            <a href="#members">Member Details</a>
+
+            <p class="nav-label nav-label-gap">QUICK LINKS</p>
+            <a href="{{ url_for('home') }}">Back to Website</a>
+          </nav>
         </div>
-      </section>
 
-      <!-- Member Details -->
-      <section id="members" class="members-section">
-        <h2 class="section-title">Member Details</h2>
+        <div class="sidebar-bottom">
+          <div class="sidebar-profile">
+            <div class="profile-icon">M</div>
 
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Member Name</th>
-                <th>Email</th>
-                <th>Membership</th>
-                <th>Admission Date</th>
-              </tr>
-            </thead>
+            <div class="profile-text">
+              <h3>Muzammil</h3>
+              <p><span class="live-dot"></span> Administrator</p>
+            </div>
+          </div>
 
-            <tbody>
-              <tr>
-                <td>Ali Khan</td>
-                <td>ali@gmail.com</td>
-                <td>Premium</td>
-                <td>01 Nov 2026</td>
-              </tr>
-
-              <tr>
-                <td>Ahmed</td>
-                <td>ahmed@gmail.com</td>
-                <td>Basic</td>
-                <td>05 Nov 2026</td>
-              </tr>
-
-              <tr>
-                <td>Usman</td>
-                <td>usman@gmail.com</td>
-                <td>Standard</td>
-                <td>10 Dec 2026</td>
-              </tr>
-
-              <tr>
-                <td>Hamza</td>
-                <td>hamza@gmail.com</td>
-                <td>Premium</td>
-                <td>15 Dec 2026</td>
-              </tr>
-            </tbody>
-          </table>
+          <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
         </div>
-      </section>
+      </aside>
 
-      <footer>
-        <p>© 2026 GYMFIT. All Rights Reserved.</p>
-      </footer>
-    </main>
+      <label for="nav-toggle" class="sidebar-overlay"></label>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">GYMFIT / Admin Panel</p>
+            <h1>Admin Dashboard</h1>
+          </div>
+
+          <div class="topbar-right">
+            <div class="role-chip">Role: Administrator</div>
+
+            <span class="status-chip">
+              <span class="live-dot"></span> Online
+            </span>
+          </div>
+        </header>
+
+        <!-- Overview -->
+        <section id="overview" class="view-section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">TOTAL MEMBERS</span>
+                <span class="stat-tag gray">01</span>
+              </div>
+
+              <h2>{{ total_members }}</h2>
+              <p class="stat-sub">Registered gym members</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">MONTHLY VALUE</span>
+                <span class="stat-tag red">02</span>
+              </div>
+
+              <h2>Rs. {{ "{:,}".format(monthly_income) }}</h2>
+              <p class="stat-sub">Expected monthly membership revenue</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">PREMIUM MEMBERS</span>
+                <span class="stat-tag green">03</span>
+              </div>
+
+              <h2>{{ premium_members }}</h2>
+              <p class="stat-sub">Active premium tier accounts</p>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Recent Members Snapshot</h2>
+              <a href="#members" class="open-link">View All Members →</a>
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Member Name</th>
+                    <th>Email</th>
+                    <th>Membership</th>
+                    <th>Admission Date</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for member in members[:5] %}
+                  <tr>
+                    <td>
+                      <div class="member-cell">
+                        <span class="mini-avatar"
+                          >{{ member[1][0] | upper }}</span
+                        >
+                        <span>{{ member[1] }}</span>
+                      </div>
+                    </td>
+
+                    <td>{{ member[2] }}</td>
+                    <td><span class="plan-badge">{{ member[3] }}</span></td>
+                    <td>{{ member[4] }}</td>
+                  </tr>
+                  {% else %}
+                  <tr>
+                    <td colspan="4" class="empty-cell">
+                      No members registered yet.
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Member Details -->
+        <section id="members" class="view-section">
+          <div class="section-head">
+            <h2 class="section-title">Member Details</h2>
+            <a href="#overview" class="back-link">← Back to Overview</a>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>All Registered Members</h2>
+              <span class="count-pill">{{ total_members }} Total</span>
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Member Name</th>
+                    <th>Email</th>
+                    <th>Membership</th>
+                    <th>Admission Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for member in members %}
+                  <tr>
+                    <td>
+                      <div class="member-cell">
+                        <span class="mini-avatar"
+                          >{{ member[1][0] | upper }}</span
+                        >
+                        <span>{{ member[1] }}</span>
+                      </div>
+                    </td>
+
+                    <td>{{ member[2] }}</td>
+                    <td><span class="plan-badge">{{ member[3] }}</span></td>
+                    <td>{{ member[4] }}</td>
+
+                    <td>
+                      <a
+                        class="delete-btn"
+                        href="{{ url_for('delete_member', member_id=member[0]) }}"
+                      >
+                        Delete
+                      </a>
+                    </td>
+                  </tr>
+                  {% else %}
+                  <tr>
+                    <td colspan="5" class="empty-cell">
+                      No members registered yet.
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   </body>
 </html>

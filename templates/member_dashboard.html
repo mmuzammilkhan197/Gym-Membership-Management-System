@@ -4,114 +4,294 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GYMFIT - Member Dashboard</title>
+
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/member_dashboard.css') }}"
     />
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/Favicon-image.png') }}"
+    />
   </head>
+
   <body>
-    <aside class="sidebar">
-      <h2 class="logo">GYM<span>FIT</span></h2>
+    {% set off_days = user[9].split(", ") if user[9] else [] %} {% set
+    total_gym_days = 7 - (off_days | length) %}
 
-      <p class="menu-title">MEMBER PANEL</p>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
 
-      <nav>
-        <a href="#dashboard" class="active">Dashboard</a>
-        <a href="#membership">My Membership</a>
-        <a href="#fees">My Fees</a>
-        <a href="#off-days">Weekly Off Days</a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <a href="{{ url_for('home') }}">Back to Website</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <h1>Member Dashboard</h1>
-          <p>Welcome back, Ali Khan!</p>
-        </div>
-
-        <div class="member-profile">
-          <div class="profile-icon">A</div>
-          <div>
-            <h3>Ali Khan</h3>
-            <p>Gym Member</p>
-          </div>
-        </div>
+    <div class="dashboard-layout">
+      <header class="mobile-header">
+        <h2 class="logo">GYM<span>FIT</span></h2>
+        <label for="nav-toggle" class="menu-toggle">Menu</label>
       </header>
 
-      <!-- Membership Details -->
-      <section id="dashboard">
-        <h2 class="section-title">My Membership</h2>
-
-        <div class="membership-card">
-          <div class="membership-heading">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-box">
             <div>
-              <p class="small-heading">YOUR MEMBERSHIP PLAN</p>
-              <h2>Premium Membership</h2>
-            </div>
-
-            <span class="membership-badge">Premium</span>
-          </div>
-
-          <div class="membership-info">
-            <div class="info-item">
-              <p>Member Name</p>
-              <h3>Ali Khan</h3>
-            </div>
-
-            <div class="info-item">
-              <p>Admission Date</p>
-              <h3>01 November 2026</h3>
+              <h2 class="logo">GYM<span>FIT</span></h2>
+              <p class="brand-sub">Member Portal</p>
             </div>
           </div>
+
+          <p class="nav-label">SECTIONS</p>
+
+          <nav class="sidebar-nav">
+            <a href="#overview">Overview</a>
+            <a href="#membership">Membership</a>
+            <a href="#fees">My Fees</a>
+            <a href="#off-days">Weekly Schedule</a>
+
+            <p class="nav-label nav-label-gap">QUICK LINKS</p>
+            <a href="{{ url_for('home') }}">Visit Website</a>
+          </nav>
         </div>
-      </section>
 
-      <!-- Fees Details -->
-      <section id="fees" class="fees-section">
-        <h2 class="section-title">My Fees</h2>
+        <div class="sidebar-bottom">
+          <div class="sidebar-profile">
+            <div class="profile-icon">{{ user[1][0] | upper }}</div>
 
-        <div class="fees-container">
-          <div class="fee-card">
-            <p>Monthly Fee</p>
-            <h2>Rs. 5,000</h2>
+            <div class="profile-text">
+              <h3>{{ user[1] }}</h3>
+              <p><span class="live-dot"></span> Active Member</p>
+            </div>
           </div>
 
-          <div class="fee-card">
-            <p>Total Fees Paid</p>
-            <h2>Rs. 15,000</h2>
-            <span>Since Admission</span>
-          </div>
+          <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
         </div>
-      </section>
+      </aside>
 
-      <!-- Weekly Off Days -->
-      <section id="off-days" class="off-days-section">
-        <h2 class="section-title">My Weekly Off Days</h2>
+      <label for="nav-toggle" class="sidebar-overlay"></label>
 
-        <div class="off-days-card">
-          <p>These are your selected weekly off days.</p>
-
-          <div class="days-container">
-            <div class="day">Monday</div>
-            <div class="day">Tuesday</div>
-            <div class="day">Wednesday</div>
-            <div class="day">Thursday</div>
-            <div class="day off">Friday</div>
-            <div class="day">Saturday</div>
-            <div class="day off">Sunday</div>
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">GYMFIT / Member Panel</p>
+            <h1>Welcome Back, {{ user[1] }}</h1>
           </div>
-        </div>
-      </section>
 
-      <footer>
-        <p>© 2026 GYMFIT. All Rights Reserved.</p>
-      </footer>
-    </main>
+          <div class="topbar-right">
+            <div class="date-chip">Joined: {{ user[8] }}</div>
+            <span class="status-chip">
+              <span class="live-dot"></span> Active
+            </span>
+          </div>
+        </header>
+
+        <!-- Overview -->
+        <section id="overview" class="view-section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">MONTHLY FEE</span>
+                <span class="stat-tag red">Billing</span>
+              </div>
+
+              <h2>Rs. {{ "{:,}".format(user[7]) }}</h2>
+              <p class="stat-sub">Standard monthly membership charge</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">ACTIVE PLAN</span>
+                <span class="stat-tag green">Current</span>
+              </div>
+
+              <h2>{{ user[6] }}</h2>
+              <p class="stat-sub">Full access to assigned gym tier</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">WEEKLY GYM DAYS</span>
+                <span class="stat-tag gray">Routine</span>
+              </div>
+
+              <h2>{{ total_gym_days }} / 7 Days</h2>
+              <p class="stat-sub">
+                {{ off_days | length }} rest day(s) scheduled
+              </p>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Fee Summary</h2>
+                <span class="mini-pill">Monthly</span>
+              </div>
+
+              <div class="fee-row">
+                <span>Selected Plan</span>
+                <strong>{{ user[6] }} Plan</strong>
+              </div>
+
+              <div class="fee-row">
+                <span>Monthly Amount</span>
+                <strong class="text-red"
+                  >Rs. {{ "{:,}".format(user[7]) }}</strong
+                >
+              </div>
+
+              <div class="fee-row">
+                <span>Admission Date</span>
+                <strong>{{ user[8] }}</strong>
+              </div>
+
+              <div class="fee-row no-border">
+                <span>Account Status</span>
+                <strong class="text-green">Active</strong>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Weekly Schedule</h2>
+
+                <div class="legend">
+                  <span class="legend-gym">● Gym</span>
+                  <span class="legend-off">● Off</span>
+                </div>
+              </div>
+
+              <div class="days-grid">
+                {% for day in ["Monday", "Tuesday", "Wednesday", "Thursday",
+                "Friday", "Saturday", "Sunday"] %}
+                <div class="day-item {% if day in off_days %}off{% endif %}">
+                  <span class="day-name">{{ day[:3] }}</span>
+
+                  {% if day in off_days %}
+                  <span class="day-status">OFF</span>
+                  {% else %}
+                  <span class="day-status">GYM</span>
+                  {% endif %}
+                </div>
+                {% endfor %}
+              </div>
+
+              <p class="schedule-note">
+                Rest days selected:
+                <strong>{{ user[9] if user[9] else "None" }}</strong>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Membership -->
+        <section id="membership" class="view-section">
+          <div class="section-head">
+            <h2 class="section-title">Digital Membership Pass</h2>
+            <a href="#overview" class="back-link">← Back to Overview</a>
+          </div>
+
+          <div class="pass-card">
+            <div class="pass-left">
+              <p class="pass-label">GYMFIT ACCESS CARD</p>
+              <h2>{{ user[6] }} Membership</h2>
+
+              <p class="pass-desc">
+                Valid for regular training sessions as per your weekly schedule.
+              </p>
+
+              <div class="pass-details">
+                <div>
+                  <p>MEMBER NAME</p>
+                  <h3>{{ user[1] }}</h3>
+                </div>
+
+                <div>
+                  <p>ADMISSION DATE</p>
+                  <h3>{{ user[8] }}</h3>
+                </div>
+
+                <div>
+                  <p>STATUS</p>
+                  <h3 class="text-green">ACTIVE</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="pass-right">
+              <div class="pass-badge">{{ user[6] }}</div>
+              <p class="pass-fee-small">
+                Rs. {{ "{:,}".format(user[7]) }} / month
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fees -->
+        <section id="fees" class="view-section">
+          <div class="section-head">
+            <h2 class="section-title">My Fees & Billing</h2>
+            <a href="#overview" class="back-link">← Back to Overview</a>
+          </div>
+
+          <div class="fees-detail-grid">
+            <div class="panel-card">
+              <p class="stat-label">MONTHLY MEMBERSHIP FEE</p>
+              <h2 class="big-fee">Rs. {{ "{:,}".format(user[7]) }}</h2>
+              <p class="stat-sub">Billed monthly for {{ user[6] }} Plan</p>
+            </div>
+
+            <div class="panel-card">
+              <p class="stat-label">PLAN & ADMISSION</p>
+
+              <div class="fee-row">
+                <span>Selected Plan</span>
+                <strong>{{ user[6] }}</strong>
+              </div>
+
+              <div class="fee-row no-border">
+                <span>Admission Date</span>
+                <strong>{{ user[8] }}</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly Schedule -->
+        <section id="off-days" class="view-section">
+          <div class="section-head">
+            <h2 class="section-title">Weekly Schedule & Off Days</h2>
+            <a href="#overview" class="back-link">← Back to Overview</a>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>7-Day Training Breakdown</h2>
+
+              <div class="legend">
+                <span class="legend-gym">● Gym</span>
+                <span class="legend-off">● Off</span>
+              </div>
+            </div>
+
+            <div class="days-full-list">
+              {% for day in ["Monday", "Tuesday", "Wednesday", "Thursday",
+              "Friday", "Saturday", "Sunday"] %}
+              <div class="day-row {% if day in off_days %}off{% endif %}">
+                <strong>{{ day }}</strong>
+
+                {% if day in off_days %}
+                <span class="day-status">OFF DAY</span>
+                {% else %}
+                <span class="day-status">GYM DAY</span>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+
+            <p class="schedule-note">
+              Total Gym Days: <strong>{{ total_gym_days }} / 7</strong> | Off
+              Days: <strong>{{ user[9] if user[9] else "None" }}</strong>
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
   </body>
 </html>
