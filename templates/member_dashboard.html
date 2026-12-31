@@ -12,7 +12,7 @@
     <link
       rel="icon"
       type="image/png"
-      href="{{ url_for('static', filename='images/Favicon-image.png') }}"
+      href="{{ url_for('static', filename='images/favicon.png') }}"
     />
   </head>
 
@@ -44,6 +44,8 @@
             <a href="#membership">Membership</a>
             <a href="#fees">My Fees</a>
             <a href="#off-days">Weekly Schedule</a>
+            <a href="#workout-plan">Workout Plan</a>
+            <a href="#nutrition">Nutrition</a>
 
             <p class="nav-label nav-label-gap">QUICK LINKS</p>
             <a href="{{ url_for('home') }}">Visit Website</a>
@@ -291,6 +293,125 @@
             </p>
           </div>
         </section>
+        <!-- Workout Plan -->
+
+        <section id="workout-plan" class="view-section">
+          <div class="section-head">
+            <h2 class="section-title">Workout Videos</h2>
+          </div>
+
+          <div class="video-grid">
+            <!-- Chest -->
+            <div class="video-card">
+              <div class="video-frame">
+                <!-- Paste Chest YouTube iframe here -->
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID"
+                  title="Chest Workout"
+                  allowfullscreen
+                >
+                </iframe>
+              </div>
+              <div class="video-details">
+                <span class="video-category">CHEST</span>
+                <h3>Complete Chest Workout</h3>
+                <p>Learn chest exercises with proper form.</p>
+              </div>
+            </div>
+
+            <!-- Biceps -->
+            <div class="video-card">
+              <div class="video-frame">
+                <!-- Paste Biceps YouTube iframe here -->
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID"
+                  title="Biceps Workout"
+                  allowfullscreen
+                >
+                </iframe>
+              </div>
+              <div class="video-details">
+                <span class="video-category">BICEPS</span>
+                <h3>Biceps Building Workout</h3>
+                <p>Improve your biceps training technique.</p>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="video-card">
+              <div class="video-frame">
+                <!-- Paste Back YouTube iframe here -->
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID"
+                  title="Back Workout"
+                  allowfullscreen
+                >
+                </iframe>
+              </div>
+              <div class="video-details">
+                <span class="video-category">BACK</span>
+                <h3>Back Workout Guide</h3>
+                <p>Build a stronger back with these exercises.</p>
+              </div>
+            </div>
+
+            <!-- Shoulders -->
+            <div class="video-card">
+              <div class="video-frame">
+                <!-- Paste Shoulders YouTube iframe here -->
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID"
+                  title="Shoulder Workout"
+                  allowfullscreen
+                >
+                </iframe>
+              </div>
+              <div class="video-details">
+                <span class="video-category">SHOULDERS</span>
+                <h3>Shoulder Workout</h3>
+                <p>Train your shoulders with proper technique.</p>
+              </div>
+            </div>
+
+            <!-- Legs -->
+            <div class="video-card">
+              <div class="video-frame">
+                <!-- Paste Legs YouTube iframe here -->
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID"
+                  title="Leg Workout"
+                  allowfullscreen
+                >
+                </iframe>
+              </div>
+              <div class="video-details">
+                <span class="video-category">LEGS</span>
+                <h3>Complete Leg Workout</h3>
+                <p>Train your legs and build strength.</p>
+              </div>
+            </div>
+
+            <!-- Triceps -->
+            <div class="video-card">
+              <div class="video-frame">
+                <!-- Paste Triceps YouTube iframe here -->
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID"
+                  title="Triceps Workout"
+                  allowfullscreen
+                >
+                </iframe>
+              </div>
+              <div class="video-details">
+                <span class="video-category">TRICEPS</span>
+                <h3>Triceps Workout Guide</h3>
+                <p>Learn effective triceps exercises.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="nutrition" class="view-section"></section>
       </main>
     </div>
   </body>

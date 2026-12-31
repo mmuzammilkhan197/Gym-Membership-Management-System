@@ -12,13 +12,18 @@
     <link
       rel="icon"
       type="image/png"
-      href="{{ url_for('static', filename='images/Favicon-image.png') }}"
+      href="{{ url_for('static', filename='images/favicon.png') }}"
     />
   </head>
 
   <body>
     <header>
-      <a href="#home" class="logo">GYM<span>FIT</span></a>
+      <a href="#home" class="logo" aria-label="GYMFIT Home">
+        <img
+          src="{{ url_for('static', filename='images/logo.png') }}"
+          alt="GYMFIT Logo"
+        />
+      </a>
 
       <nav>
         <ul>

@@ -164,8 +164,9 @@ def member_dashboard():
 
     return render_template("member_dashboard.html", user=user)
 
-
 # Admin dashboard
+
+
 @app.route("/admin_dashboard")
 def admin_dashboard():
     if not session.get("admin"):
@@ -232,4 +233,4 @@ def logout():
 
 if __name__ == "__main__":
     create_table()
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
